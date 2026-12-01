@@ -155,7 +155,7 @@ footer b{color:#fff}
         <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg id="waveSvg"></svg></div>
         <div class="times"><span id="tCur">0:00</span>
           <span class="legend"><span style="--c:#eef1f6">Hamad</span><span style="--c:var(--flood)">Mahra</span><span style="--c:var(--brass)">Mohammed</span></span>
-          <span id="tDur">7:26</span></div>
+          <span id="tDur">7:28</span></div>
         <div class="hint" id="hint"></div>
         <audio id="audio" preload="metadata"></audio>
       </div>
@@ -279,7 +279,7 @@ if(P.gallery&&P.gallery.length){$('photos').hidden=false;$('gal').dataset.n=Math
 const L=D.lines.map((l,i)=>({...l,i,w:l.s==='X'?15:l.s==='N'?400:l.t.split(/\s+/).length}));
 const TW=L.reduce((a,l)=>a+l.w,0);let acc=0;L.forEach(l=>{l.f0=acc/TW;acc+=l.w;l.f1=acc/TW});
 const chStart=D.chapters.map((_,c)=>L.find(l=>l.c===c).f0);
-let mode='voice',dur=446,playing=false,idx=0,frac=0;
+let mode='voice',dur=448,playing=false,idx=0,frac=0;
 const audio=$('audio');
 const idxAt=f=>{const k=L.findIndex(l=>f<l.f1);return k<0?L.length-1:k};
 
