@@ -144,7 +144,7 @@ footer b{color:#fff}
   <div id="heroBg"></div>
   <div class="wrap">
     <div>
-      <div class="meta"><b>Episode 1</b> · 1 Dec 2026 · <span id="len">11 min</span> · KU-ZMU</div>
+      <div class="meta"><b>Episode 1</b> · 1 Dec 2026 · <span id="len">7 min</span> · KU-ZMU</div>
       <h1>Flexibility or chain of command: who decides in a crisis?</h1>
       <p class="lede">Roads are flooding and two teams need the same street. Host Hamad Al Hammadi asks two cadets who disagree what kind of leadership works best when the plan stops working.</p>
       <div class="player">
@@ -155,7 +155,7 @@ footer b{color:#fff}
         <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg id="waveSvg"></svg></div>
         <div class="times"><span id="tCur">0:00</span>
           <span class="legend"><span style="--c:#eef1f6">Hamad</span><span style="--c:var(--flood)">Mahra</span><span style="--c:var(--brass)">Mohammed</span></span>
-          <span id="tDur">11:00</span></div>
+          <span id="tDur">7:13</span></div>
         <div class="hint" id="hint"></div>
         <audio id="audio" preload="metadata"></audio>
       </div>
@@ -279,7 +279,7 @@ if(P.gallery&&P.gallery.length){$('photos').hidden=false;$('gal').dataset.n=Math
 const L=D.lines.map((l,i)=>({...l,i,w:l.s==='X'?15:l.s==='N'?400:l.t.split(/\s+/).length}));
 const TW=L.reduce((a,l)=>a+l.w,0);let acc=0;L.forEach(l=>{l.f0=acc/TW;acc+=l.w;l.f1=acc/TW});
 const chStart=D.chapters.map((_,c)=>L.find(l=>l.c===c).f0);
-let mode='voice',dur=11*60,playing=false,idx=0,frac=0;
+let mode='voice',dur=433,playing=false,idx=0,frac=0;
 const audio=$('audio');
 const idxAt=f=>{const k=L.findIndex(l=>f<l.f1);return k<0?L.length-1:k};
 
@@ -360,8 +360,9 @@ audio.addEventListener('ended',()=>{playing=false;setIcon()});
 audio.addEventListener('timeupdate',()=>{if(mode!=='audio')return;const f=audio.currentTime/dur;idx=idxAt(f);ui(f)});
 const useAudio=src=>{audio.src=src;audio.onloadedmetadata=()=>{if(!isFinite(audio.duration)||!audio.duration)return;
   stop();mode='audio';dur=audio.duration;$('len').textContent=Math.round(dur/60)+' min';$('hint').textContent='';drawChapters();ui(0)}};
-$('hint').innerHTML='Full recording coming soon. Until then, Play reads the script aloud. <label for="file">Load recording</label><input type="file" id="file" accept="audio/*">';
-$('file').onchange=e=>{const f=e.target.files[0];if(f){useAudio(URL.createObjectURL(f));toast('Recording loaded')}};
+const fallback=()=>{if(mode==='audio')return;$('hint').innerHTML='The recording could not load, so Play reads the script aloud. <label for="file">Load recording</label><input type="file" id="file" accept="audio/*">';
+$('file').onchange=e=>{const f=e.target.files[0];if(f){useAudio(URL.createObjectURL(f));toast('Recording loaded')}}};
+audio.addEventListener('error',fallback);
 
 /* vote */
 const VERD={flex:"You're with Mahra: the people on the ground see the danger first.",
@@ -380,7 +381,7 @@ document.querySelectorAll('.sub').forEach(b=>{const u=CONFIG.links[b.dataset.k];
   else b.onclick=()=>toast(b.textContent+' link coming soon')});
 
 drawChapters();drawWave();ui(0);setIcon();
-if(CONFIG.audio)useAudio(CONFIG.audio);
+if(CONFIG.audio)useAudio(CONFIG.audio);else fallback();
 }
 </script>
 </body>
